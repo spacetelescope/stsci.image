@@ -46,10 +46,14 @@ requires = [
 build-backend = "setuptools.build_meta"
 
 [tool.cibuildwheel]
+# because Stable ABI3 and Stable ABI3t were released staggered,
+# we need to build for three versions of Python here;
 build = [
-    "cp39-*",  # build for CPython 3.9 Stable API
-    "cp3*t-*",  # build for free-threaded Python
-]  
+    "cp39-*", # ABI3, covers Pythons 3.9, 3.10, 3.11, 3.12, 3.13, and 3.14
+    "cp314t-*", # specific to 3.14t
+    "cp315t-*", # ABI3t, covers Pythons 3.15, 3.15t, and all future Python versions
+]
+
 test-command = "python -c 'from stsci.image import _combine'"
 
 [tool.setuptools]
